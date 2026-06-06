@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebSocket Demo</title>
+</head>
+<body>
+    <h1>WebSocket Demo Page</h1>
+    <input type="text" id="message-content" placeholder="Enter message">
+    <button id="send-button">Send Message</button>
+    <div id="messages"></div>
+    <script>
+        const { port: PORT } = window.location;
+        const messageContainer = document.getElementById('messages');
+
+        const ws = new WebSocket(`ws://localhost:${PORT}`);
+
+        ws.onopen = () => {
+            console.log('WebSocket connection opened');
+            ws.send('Hello, WebSocket Server!');
+        };
+        ws.onmessage = (event) => {
+            const message = event.data;
+            messageContainer.appendChild(document.createElement('p')).textContent = message;
+        };
+        ws.onclose = () => {
+            console.log('WebSocket connection closed');
+        };
+
+        const sendButton = document.getElementById('send-button');
+
+        sendButton.addEventListener('click', () => {
+            const message = document.getElementById('message-content').value;
+            ws.send(message);
+            document.getElementById('message-content').value = '';
+        });
+    </script>
+</body>
+</html>

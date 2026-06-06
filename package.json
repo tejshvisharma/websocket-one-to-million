@@ -1,0 +1,16 @@
+{
+  "name": "scaling-ws",
+  "version": "1.0.0",
+  "description": "This is the tutorial project of scaling websockets.",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "tejshvi sharma",
+  "license": "ISC",
+  "dependencies": {
+    "ioredis": "^5.11.1",
+    "ws": "^8.21.0"
+  }
+}
